@@ -125,6 +125,8 @@ h1 .mark { height: 28px; width: auto; margin-right: 10px; display: block; }
 .hero .pg { font-size: 10.5px; font-weight: 800; letter-spacing: 1.6px; text-transform: uppercase; opacity: 0.85; }
 .hero h3 { margin: 6px 0 0; font-size: 20px; font-weight: 800; line-height: 1.2; }
 dl { margin: 0; display: grid; grid-template-columns: 80px 1fr; gap: 9px 12px; font-size: 13.5px; }
+dt.wide, dd.wide { grid-column: 1 / -1; }
+dt.wide { padding-top: 6px; }
 dt { font-size: 10.5px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); padding-top: 2px; }
 dd { margin: 0; line-height: 1.45; overflow-wrap: anywhere; white-space: pre-wrap; min-width: 0; }
 dd a { color: var(--light); font-weight: 800; }
@@ -453,8 +455,8 @@ fieldset { border: 0; margin: 0; padding: 0; }
       ? `${fmt(e.start, { weekday: "short", month: "short", day: "numeric" })} – ${fmt(endOf(e), { weekday: "short", month: "short", day: "numeric" })}`
       : fmt(e.start, { weekday: "long", month: "long", day: "numeric" });
     const rows = [["When", esc(when)], e.time && ["Time", esc(e.time)], e.location && ["Location", esc(e.location)], e.owner && ["Owner", esc(e.owner)],
-      asana && ["Asana", `<a href="${esc(asana)}" target="_blank" rel="noopener">Open in Asana</a>`], e.notes && ["Notes", esc(e.notes)]]
-      .filter(Boolean).map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("");
+      asana && ["Asana", `<a href="${esc(asana)}" target="_blank" rel="noopener">Open in Asana</a>`], e.notes && ["Notes", esc(e.notes)], e.success && ["What does success look like?", esc(e.success), "wide"]]
+      .filter(Boolean).map(([k, v, w]) => `<dt${w ? ' class="wide"' : ""}>${k}</dt><dd${w ? ' class="wide"' : ""}>${v}</dd>`).join("");
     const acts = (editable() ? `<button type="button" class="btn pri" data-act="edit" data-id="${esc(e.id)}">Edit</button><button type="button" class="btn del" data-act="del" data-id="${esc(e.id)}">Delete</button>` : "")
       + `<button type="button" class="btn gh" data-act="day" data-date="${esc(e.start)}">Back to day</button>`;
     open(head(p.label, fmt(e.start, { month: "long", day: "numeric", year: "numeric" })) +
@@ -462,7 +464,7 @@ fieldset { border: 0; margin: 0; padding: 0; }
   }
 
   function openForm(existing, date) {
-    const e = existing || { title: "", program: "", type: "event", start: date, end: "", time: "", location: "", owner: "", asana: "", notes: "" };
+    const e = existing || { title: "", program: "", type: "event", start: date, end: "", time: "", location: "", owner: "", asana: "", notes: "", success: "" };
     const chips = Object.entries(PROGRAMS).map(([k, p]) => `<label class="chip"><input type="radio" name="program" value="${k}"${e.program === k ? " checked" : ""}><span style="background:${p.color};color:${p.ink}">${p.label}</span></label>`).join("");
     const needCode = !DEMO && !store.get("bac-passcode");
     open(head(existing ? "Edit date" : "New date", existing ? (e.title || "Untitled") : fmt(date, { month: "long", day: "numeric", year: "numeric" })) +
@@ -477,6 +479,7 @@ fieldset { border: 0; margin: 0; padding: 0; }
         <label>Owner<input id="f-owner" name="owner" maxlength="80" value="${esc(e.owner)}"></label>
         <label>Asana link<input id="f-asana" name="asana" type="url" maxlength="500" placeholder="https://app.asana.com/…" value="${esc(e.asana)}"></label>
         <label>Notes<textarea id="f-notes" name="notes" maxlength="2000">${esc(e.notes)}</textarea></label>
+        <label>What does success look like?<textarea id="f-success" name="success" maxlength="2000">${esc(e.success)}</textarea></label>
         ${needCode ? `<label>Team passcode<input id="f-code" name="code" type="password" autocomplete="off" maxlength="80"><span class="hint">Asked once. This browser remembers it.</span></label>` : ""}
         <p class="msg" id="msg" hidden></p>
         <div class="acts"><button type="submit" class="btn pri" id="f-save">${existing ? "Save changes" : "Add date"}</button>
@@ -488,7 +491,7 @@ fieldset { border: 0; margin: 0; padding: 0; }
   async function save(f, existing) {
     const v = n => (f.elements[n]?.value || "").trim();
     const program = f.querySelector('input[name="program"]:checked')?.value;
-    const ev = { id: existing?.id || "", type: f.querySelector('input[name="type"]:checked')?.value || "event", title: v("title"), program, start: v("start"), end: v("end"), time: v("time"), location: v("location"), owner: v("owner"), asana: v("asana"), notes: v("notes") };
+    const ev = { id: existing?.id || "", type: f.querySelector('input[name="type"]:checked')?.value || "event", title: v("title"), program, start: v("start"), end: v("end"), time: v("time"), location: v("location"), owner: v("owner"), asana: v("asana"), notes: v("notes"), success: v("success") };
     if (!ev.title) return msg("Add a title.");
     if (!program) return msg("Choose a program.");
     if (!isDate(ev.start) || ev.start < FIRST || ev.start > LAST) return msg("Choose a start date between Dec 1, 2026 and Dec 31, 2027.");
