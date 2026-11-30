@@ -237,7 +237,7 @@ fieldset { border: 0; margin: 0; padding: 0; }
     const s = document.createElement("span"), i = document.createElement("i");
     i.style.background = p.color; s.append(i, document.createTextNode(p.label)); $("legend").appendChild(s);
   }
-  { const s = document.createElement("span"), i = document.createElement("i"); i.className = "hol"; s.append(i, document.createTextNode("TechBuffalo holidays")); $("legend").appendChild(s); }
+  { const s = document.createElement("span"), i = document.createElement("i"); i.className = "hol"; s.append(i, document.createTextNode("Holiday")); $("legend").appendChild(s); }
   { const s = document.createElement("span"); s.textContent = "\u25C6 Deadline"; $("legend").appendChild(s); }
 
   // Year grid
@@ -344,7 +344,7 @@ fieldset { border: 0; margin: 0; padding: 0; }
       const mline = document.createElement("div"); mline.className = "m";
       if (it.type === "hol") {
         chip.style.background = "repeating-linear-gradient(135deg, rgba(255,255,255,0.14) 0 3px, rgba(255,255,255,0.05) 3px 7px)";
-        t.textContent = HOLIDAYS[it.date]; mline.textContent = "TechBuffalo holiday · office closed";
+        t.textContent = HOLIDAYS[it.date]; mline.textContent = "Holiday · office closed";
         b.addEventListener("click", () => openDay(it.date));
       } else {
         const p = PROGRAMS[it.e.program] || PROGRAMS.established;
@@ -400,7 +400,7 @@ fieldset { border: 0; margin: 0; padding: 0; }
   function openDay(date) {
     mark(date);
     const items = S.events.filter(e => isDate(e.start) && e.start <= date && endOf(e) >= date).sort((a, b) => a.start.localeCompare(b.start));
-    let body = HOLIDAYS[date] ? `<div class="holnote">TechBuffalo holiday: ${esc(HOLIDAYS[date])}. Office closed.</div>` : "";
+    let body = HOLIDAYS[date] ? `<div class="holnote">Holiday: ${esc(HOLIDAYS[date])}. Office closed.</div>` : "";
     if (!items.length) body += `<p class="empty">Nothing scheduled.</p>`;
     for (const e of items) {
       const p = PROGRAMS[e.program] || PROGRAMS.established;
