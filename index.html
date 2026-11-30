@@ -100,7 +100,7 @@ h1 .mark { height: 28px; width: auto; margin-right: 10px; display: block; }
 .nt .t { font-size: 13px; font-weight: 800; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .nt .m { font-size: 11px; font-weight: 600; color: var(--muted); margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .next .none { font-size: 12.5px; color: var(--muted); line-height: 1.5; }
-.brand { padding: 16px 22px; display: flex; flex-direction: column; align-items: flex-end; justify-content: center; gap: 8px; min-width: 220px; }
+.brand { padding: 14px 18px; display: flex; flex-direction: column; align-items: flex-end; justify-content: center; gap: 8px; }
 .brand img { height: 30px; display: block; }
 .brand .st { font-size: 10.5px; font-weight: 700; color: var(--muted); text-align: right; line-height: 1.35; white-space: pre-line; }
 
@@ -242,8 +242,8 @@ fieldset { border: 0; margin: 0; padding: 0; }
     const s = document.createElement("span"), i = document.createElement("i");
     i.style.background = p.color; s.append(i, document.createTextNode(p.label)); $("legend").appendChild(s);
   }
-  { const s = document.createElement("span"), i = document.createElement("i"); i.className = "hol"; s.append(i, document.createTextNode("Holiday")); $("legend").appendChild(s); }
   { const s = document.createElement("span"); s.textContent = "\u25C6 Deadline"; $("legend").appendChild(s); }
+  { const s = document.createElement("span"), i = document.createElement("i"); i.className = "hol"; s.append(i, document.createTextNode("Holiday")); $("legend").appendChild(s); }
 
   // Year grid
   const grid = $("grid"), layers = [];
