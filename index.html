@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>The Big a## Calendar</title>
+<title>TechBuffalo Calendar</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800;900&display=swap">
 <style>
@@ -30,7 +30,7 @@
 :root.size-small .grid { height: 168px; }
 :root.size-small .legend { display: none; }
 :root.size-small h1 { font-size: 20px; }
-:root.size-small .next ol { grid-auto-columns: minmax(190px, 1fr); }
+:root.size-small .next ol { grid-auto-columns: 200px; }
 :root.size-small .brand { display: none; }
 :root.size-small .side { grid-template-columns: 1fr; }
 html, body { height: 100%; margin: 0; }
@@ -46,6 +46,8 @@ body { font-family: var(--font); color: var(--white); overflow: hidden; backgrou
 .year-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; padding: 0 2px 14px; }
 h1 { margin: 0; white-space: nowrap; font-weight: 800; font-size: 26px; letter-spacing: -0.2px; line-height: 1; }
 h1 .yr { color: var(--light); margin-left: 8px; }
+h1 { display: flex; align-items: center; }
+h1 .mark { height: 28px; width: auto; margin-right: 10px; display: block; }
 .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 11px; font-weight: 600; color: var(--muted); }
 .legend span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
 .legend i { width: 9px; height: 9px; border-radius: 3px; display: inline-block; }
@@ -86,7 +88,8 @@ h1 .yr { color: var(--light); margin-left: 8px; }
 .side { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px; min-height: 0; }
 .next { padding: 14px 16px 14px; display: flex; flex-direction: column; min-width: 0; }
 .w-title { font-size: 10.5px; font-weight: 800; letter-spacing: 1.8px; text-transform: uppercase; color: var(--light); margin: 0 0 10px; }
-.next ol { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(200px, 1fr); gap: 8px; overflow: hidden; }
+.next ol { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: 230px; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+.next ol::-webkit-scrollbar { display: none; }
 .next li button { width: 100%; display: grid; grid-template-columns: 42px 1fr; gap: 10px; align-items: center; border: 0; background: rgba(255,255,255,0.04);
   border-radius: 12px; padding: 8px 10px 8px 8px; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 .next li button:hover, .next li button:focus-visible { background: rgba(255,255,255,0.09); outline: none; }
@@ -155,16 +158,16 @@ fieldset { border: 0; margin: 0; padding: 0; }
 </head>
 <body>
 <main class="desk">
-  <section class="widget year" aria-label="2027 calendar">
+  <section class="widget year" aria-label="TechBuffalo Calendar 2027">
     <div class="year-head">
-      <h1>The Big a## Calendar<span class="yr">2027</span></h1>
+      <h1><img class="mark" alt="" src="data:image/png;base64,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">TechBuffalo Calendar<span class="yr">2027</span></h1>
       <div class="legend" id="legend"></div>
     </div>
     <div class="grid" id="grid"></div>
   </section>
   <aside class="side">
     <section class="widget next" aria-label="Up next">
-      <h2 class="w-title">Up next</h2>
+      <h2 class="w-title">Next 30 days</h2>
       <ol id="upnext"></ol>
     </section>
     <section class="widget brand">
@@ -319,22 +322,25 @@ fieldset { border: 0; margin: 0; padding: 0; }
   }
   let rT; window.addEventListener("resize", () => { clearTimeout(rT); rT = setTimeout(renderEvents, 80); });
 
-  // Up next widget: next program dates from today (or from the first month shown)
+  // Next 30 days widget: everything from today through 30 days out, holidays included.
+  // When the list is wider than the widget it scrolls on its own (pauses while the pointer is over it).
+  const addDays = (k, n) => { const d = parse(k); d.setDate(d.getDate() + n); return key(d.getFullYear(), d.getMonth(), d.getDate()); };
+  const RM = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const tick = { paused: false, half: 0, last: 0, pos: 0 };
   function renderNext() {
-    const from = todayKey > FIRST ? todayKey : FIRST;
-    const items = S.events.filter(e => isDate(e.start) && endOf(e) >= from).map(e => ({ type: "ev", date: e.start < from ? from : e.start, e }));
-    const hol = Object.keys(HOLIDAYS).find(k => k >= from);
-    if (hol) items.push({ type: "hol", date: hol });
+    const from = todayKey, to = addDays(todayKey, 30);
+    const items = S.events.filter(e => isDate(e.start) && endOf(e) >= from && e.start <= to).map(e => ({ type: "ev", date: e.start < from ? from : e.start, e }));
+    for (const k of Object.keys(HOLIDAYS)) if (k >= from && k <= to) items.push({ type: "hol", date: k });
     items.sort((a, b) => a.date.localeCompare(b.date) || (a.type === "hol") - (b.type === "hol"));
     const ol = $("upnext"); ol.textContent = "";
-    const list = items.slice(0, 6);
-    if (!S.events.length) {
+    if (!items.length) {
       const li = document.createElement("li"); li.className = "none";
-      li.textContent = S.loaded ? "No program dates yet. Click any day to add one." : "Loading program dates…";
-      ol.appendChild(li);
+      li.textContent = S.loaded ? "Nothing in the next 30 days." : "Loading program dates…";
+      ol.appendChild(li); tick.half = 0; return;
     }
-    for (const it of list) {
+    const make = (it, copy) => {
       const li = document.createElement("li"), b = document.createElement("button"); b.type = "button";
+      if (copy) { li.setAttribute("aria-hidden", "true"); b.tabIndex = -1; }
       const chip = document.createElement("span"); chip.className = "dchip";
       const dd = document.createElement("b"); dd.textContent = String(parse(it.date).getDate());
       const mm = document.createElement("small"); mm.textContent = MONTHS[parse(it.date).getMonth()];
@@ -353,9 +359,38 @@ fieldset { border: 0; margin: 0; padding: 0; }
         mline.textContent = [it.e.type === "deadline" ? "Deadline" : "", p.label, it.e.time, it.e.location].filter(Boolean).join(" · ");
         b.addEventListener("click", () => openEvent(it.e.id));
       }
-      nt.append(t, mline); b.append(chip, nt); li.appendChild(b); ol.appendChild(li);
-    }
+      nt.append(t, mline); b.append(chip, nt); li.appendChild(b); return li;
+    };
+    for (const it of items) ol.appendChild(make(it, false));
+    tick.half = 0;
+    if (!RM && ol.scrollWidth > ol.clientWidth + 4) {
+      const gap = parseFloat(getComputedStyle(ol).columnGap) || 0;
+      tick.half = ol.scrollWidth + gap;
+      for (const it of items) ol.appendChild(make(it, true));
+      if (tick.pos >= tick.half) tick.pos = 0;
+      ol.scrollLeft = tick.pos;
+    } else { tick.pos = 0; }
   }
+  (function setupTicker() {
+    const ol = $("upnext");
+    const pause = () => { tick.paused = true; }, resume = () => { tick.paused = false; tick.pos = ol.scrollLeft; };
+    ol.addEventListener("mouseenter", pause); ol.addEventListener("mouseleave", resume);
+    ol.addEventListener("focusin", pause); ol.addEventListener("focusout", resume);
+    ol.addEventListener("wheel", () => { tick.pos = ol.scrollLeft; }, { passive: true });
+    function step(t) {
+      const dt = tick.last ? Math.min(100, t - tick.last) : 0; tick.last = t;
+      if (tick.half && !tick.paused && panel.hidden) {
+        tick.pos += dt * 0.028;
+        if (tick.pos >= tick.half) tick.pos -= tick.half;
+        ol.scrollLeft = tick.pos;
+      } else if (tick.half && tick.paused) {
+        if (ol.scrollLeft >= tick.half) ol.scrollLeft -= tick.half;
+        tick.pos = ol.scrollLeft;
+      }
+      requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  })();
   function renderStatus() {
     const el = $("status");
     if (STATIC) { el.textContent = ""; return; }
