@@ -455,7 +455,7 @@ fieldset { border: 0; margin: 0; padding: 0; }
       ? `${fmt(e.start, { weekday: "short", month: "short", day: "numeric" })} – ${fmt(endOf(e), { weekday: "short", month: "short", day: "numeric" })}`
       : fmt(e.start, { weekday: "long", month: "long", day: "numeric" });
     const rows = [["When", esc(when)], e.time && ["Time", esc(e.time)], e.location && ["Location", esc(e.location)], e.owner && ["Owner", esc(e.owner)],
-      asana && ["Asana", `<a href="${esc(asana)}" target="_blank" rel="noopener">Open in Asana</a>`], e.notes && ["Notes", esc(e.notes)], e.success && ["What does success look like?", esc(e.success), "wide"]]
+      asana && ["Asana", `<a href="${esc(asana)}" target="_blank" rel="noopener">Open in Asana</a>`], e.notes && ["Notes", esc(e.notes)], e.success && ["Definition of done/success", esc(e.success), "wide"]]
       .filter(Boolean).map(([k, v, w]) => `<dt${w ? ' class="wide"' : ""}>${k}</dt><dd${w ? ' class="wide"' : ""}>${v}</dd>`).join("");
     const acts = (editable() ? `<button type="button" class="btn pri" data-act="edit" data-id="${esc(e.id)}">Edit</button><button type="button" class="btn del" data-act="del" data-id="${esc(e.id)}">Delete</button>` : "")
       + `<button type="button" class="btn gh" data-act="day" data-date="${esc(e.start)}">Back to day</button>`;
@@ -479,7 +479,7 @@ fieldset { border: 0; margin: 0; padding: 0; }
         <label>Owner<input id="f-owner" name="owner" maxlength="80" value="${esc(e.owner)}"></label>
         <label>Asana link<input id="f-asana" name="asana" type="url" maxlength="500" placeholder="https://app.asana.com/…" value="${esc(e.asana)}"></label>
         <label>Notes<textarea id="f-notes" name="notes" maxlength="2000">${esc(e.notes)}</textarea></label>
-        <label>What does success look like?<textarea id="f-success" name="success" maxlength="2000">${esc(e.success)}</textarea></label>
+        <label>Definition of done/success<textarea id="f-success" name="success" maxlength="2000">${esc(e.success)}</textarea></label>
         ${needCode ? `<label>Team passcode<input id="f-code" name="code" type="password" autocomplete="off" maxlength="80"><span class="hint">Asked once. This browser remembers it.</span></label>` : ""}
         <p class="msg" id="msg" hidden></p>
         <div class="acts"><button type="submit" class="btn pri" id="f-save">${existing ? "Save changes" : "Add date"}</button>
