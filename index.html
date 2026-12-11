@@ -219,6 +219,7 @@ fieldset { border: 0; margin: 0; padding: 0; }
   const endOf = e => (isDate(e.end) && e.end >= e.start ? e.end : e.start);
   const $ = id => document.getElementById(id);
   const store = { get(k) { try { return localStorage.getItem(k); } catch (_) { return null; } }, set(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (_) {} } };
+  store.set("bac-passcode", null); // passcode retired Dec 11, 2026; clear any saved copy
 
   // Hash modes: #wallpaper (full), #wallpaper-medium, #wallpaper-small (3 months + Up next)
   const MODE = location.hash.slice(1);
@@ -466,7 +467,6 @@ fieldset { border: 0; margin: 0; padding: 0; }
   function openForm(existing, date) {
     const e = existing || { title: "", program: "", type: "event", start: date, end: "", time: "", location: "", owner: "", asana: "", notes: "", success: "" };
     const chips = Object.entries(PROGRAMS).map(([k, p]) => `<label class="chip"><input type="radio" name="program" value="${k}"${e.program === k ? " checked" : ""}><span style="background:${p.color};color:${p.ink}">${p.label}</span></label>`).join("");
-    const needCode = !DEMO && !store.get("bac-passcode");
     open(head(existing ? "Edit date" : "New date", existing ? (e.title || "Untitled") : fmt(date, { month: "long", day: "numeric", year: "numeric" })) +
       `<div class="p-body"><form id="f" novalidate>
         <label>Title<input id="f-title" name="title" maxlength="120" value="${esc(e.title)}" autofocus></label>
@@ -480,7 +480,6 @@ fieldset { border: 0; margin: 0; padding: 0; }
         <label>Asana link<input id="f-asana" name="asana" type="url" maxlength="500" placeholder="https://app.asana.com/…" value="${esc(e.asana)}"></label>
         <label>Notes<textarea id="f-notes" name="notes" maxlength="2000">${esc(e.notes)}</textarea></label>
         <label>Definition of done/success<textarea id="f-success" name="success" maxlength="2000">${esc(e.success)}</textarea></label>
-        ${needCode ? `<label>Team passcode<input id="f-code" name="code" type="password" autocomplete="off" maxlength="80"><span class="hint">Asked once. This browser remembers it.</span></label>` : ""}
         <p class="msg" id="msg" hidden></p>
         <div class="acts"><button type="submit" class="btn pri" id="f-save">${existing ? "Save changes" : "Add date"}</button>
         <button type="button" class="btn gh" data-act="${existing ? "ev" : "day"}" data-id="${esc(e.id || "")}" data-date="${esc(e.start || date)}">Cancel</button></div>
@@ -504,18 +503,14 @@ fieldset { border: 0; margin: 0; padding: 0; }
       const i = S.events.findIndex(x => x.id === ev.id); if (i >= 0) S.events[i] = ev; else S.events.push(ev);
       store.set("bac-demo", JSON.stringify(S.events)); renderEvents(); openEvent(ev.id); return;
     }
-    const code = v("code") || store.get("bac-passcode");
-    if (!code) return msg("Enter the team passcode.");
     const btn = $("f-save"); btn.disabled = true; btn.textContent = "Saving…";
     try {
-      const j = await send({ action: "save", passcode: code, event: ev });
+      const j = await send({ action: "save", event: ev });
       if (!j.ok) throw j;
-      store.set("bac-passcode", code);
       S.events = j.events; renderEvents(); openEvent(j.id);
     } catch (err) {
       btn.disabled = false; btn.textContent = existing ? "Save changes" : "Add date";
-      if (err && err.error === "passcode") { store.set("bac-passcode", null); msg("That passcode didn't work. Check it with Jeffrey and try again."); }
-      else if (err && err.error) msg("That didn't save: " + err.error);
+      if (err && err.error) msg("That didn't save: " + err.error);
       else msg("That didn't save. Check your connection and try again.");
     }
   }
@@ -531,12 +526,10 @@ fieldset { border: 0; margin: 0; padding: 0; }
     else if (a === "del") {
       if (!t.classList.contains("armed")) { t.classList.add("armed"); t.textContent = "Confirm delete"; return; }
       if (DEMO) { const e = S.events.find(x => x.id === t.dataset.id); S.events = S.events.filter(x => x.id !== t.dataset.id); store.set("bac-demo", JSON.stringify(S.events)); renderEvents(); openDay(e ? e.start : S.sel); return; }
-      const code = store.get("bac-passcode");
-      if (!code) { msg("Open Edit and enter the team passcode first."); return; }
       t.disabled = true;
       const e = S.events.find(x => x.id === t.dataset.id);
-      try { const j = await send({ action: "delete", passcode: code, id: t.dataset.id }); if (!j.ok) throw j; S.events = j.events; renderEvents(); openDay(e ? e.start : S.sel); }
-      catch (err) { t.disabled = false; msg(err && err.error === "passcode" ? "That passcode didn't work." : "That didn't delete. Try again."); }
+      try { const j = await send({ action: "delete", id: t.dataset.id }); if (!j.ok) throw j; S.events = j.events; renderEvents(); openDay(e ? e.start : S.sel); }
+      catch (err) { t.disabled = false; msg("That didn't delete. Try again."); }
     }
   });
 })();
